@@ -1,26 +1,150 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/*
+ * Hitsim Studio design tokens — see docs/DESIGN_SYSTEM.md
+ * Brand colours are exposed two ways:
+ *   1. shadcn semantic tokens (background, primary, muted-foreground…) used by UI primitives
+ *   2. brand names (ivory, cream, rose, rose-dark, sage, blush, charcoal, line) for editorial styling
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --hs-ivory: #faf8f4;
+  --hs-cream: #f1e9df;
+  --hs-white: #ffffff;
+  --hs-rose: #c99b9a;
+  --hs-rose-dark: #9e6664;
+  --hs-sage: #a7b29c;
+  --hs-blush: #ead4d0;
+  --hs-charcoal: #34312f;
+  --hs-muted: #756d68;
+  --hs-line: #e5ded6;
+
+  --background: var(--hs-ivory);
+  --foreground: var(--hs-charcoal);
+  --card: var(--hs-white);
+  --card-foreground: var(--hs-charcoal);
+  --popover: var(--hs-white);
+  --popover-foreground: var(--hs-charcoal);
+  --primary: var(--hs-rose-dark);
+  --primary-foreground: #ffffff;
+  --secondary: var(--hs-cream);
+  --secondary-foreground: var(--hs-charcoal);
+  --muted: var(--hs-cream);
+  --muted-foreground: var(--hs-muted);
+  --accent: var(--hs-blush);
+  --accent-foreground: var(--hs-charcoal);
+  --destructive: #9b3b3b;
+  --border: var(--hs-line);
+  --input: #d9d0c6;
+  --ring: var(--hs-rose-dark);
+  --chart-1: #9e6664;
+  --chart-2: #a7b29c;
+  --chart-3: #c99b9a;
+  --chart-4: #756d68;
+  --chart-5: #d8b98a;
+  --radius: 0.625rem;
 }
 
 @theme inline {
+  /* brand palette */
+  --color-ivory: var(--hs-ivory);
+  --color-cream: var(--hs-cream);
+  --color-surface: var(--hs-white);
+  --color-rose: var(--hs-rose);
+  --color-rose-dark: var(--hs-rose-dark);
+  --color-sage: var(--hs-sage);
+  --color-blush: var(--hs-blush);
+  --color-charcoal: var(--hs-charcoal);
+  --color-line: var(--hs-line);
+
+  /* shadcn semantic tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* type */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-editorial: var(--font-playfair), Georgia, serif;
+  --font-script: var(--font-script), cursive;
+
+  /* shape */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --container-content: 1200px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--hs-rose-dark);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Invitation cards scale their type with their own width (cqw units) */
+.invite-card {
+  container-type: inline-size;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
