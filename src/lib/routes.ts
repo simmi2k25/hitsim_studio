@@ -1,16 +1,18 @@
 /** Central place for URLs that cross the public / signed-in boundary. */
 
-/** Where a customer lands to start a wedding from a template (signed-in area, Phase 4). */
+/** Where a customer lands to start a wedding from a template. */
 export function newWeddingPath(templateSlug: string) {
   return `/dashboard/weddings/new?template=${encodeURIComponent(templateSlug)}`;
 }
 
 /**
- * "Use this design": signed-out visitors go to sign-up first and are then
- * returned to the new-wedding flow with the design pre-selected.
+ * "Use this design".
+ * Preview mode (no accounts yet): straight into the editor; drafts live in the browser.
+ * Phase 2: signed-out visitors go to sign-up first and return here — swap to
+ * `/register?callbackUrl=${encodeURIComponent(newWeddingPath(templateSlug))}`.
  */
 export function designStartHref(templateSlug: string) {
-  return `/register?callbackUrl=${encodeURIComponent(newWeddingPath(templateSlug))}`;
+  return newWeddingPath(templateSlug);
 }
 
 /** Only allow same-site relative callback URLs (prevents open redirects). */

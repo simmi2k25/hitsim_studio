@@ -31,7 +31,7 @@ const steps = [
   {
     title: "Publish and share",
     body: "When it's perfect, choose a package and publish. You get one elegant link to share on WhatsApp, email or as a QR code.",
-    points: ["Your own link, e.g. /wedding/aarav-weds-meera", "Update anytime — the link stays the same", "Unpublish whenever you like"],
+    points: ["Your own link, e.g. /wedding/ras-malai-weds-dino", "Update anytime — the link stays the same", "Unpublish whenever you like"],
   },
   {
     title: "Collect RSVPs",

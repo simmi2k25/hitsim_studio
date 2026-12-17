@@ -174,7 +174,7 @@ export const templates: TemplateDefinition[] = [
       pageAlt: "#e7f0f3",
       nameFont: "script",
     },
-    textArea: { top: 23, bottom: 60, inset: 22 },
+    textArea: { top: 22, bottom: 63, inset: 22 },
     sections: ["COVER", "COUPLE", "STORY", "EVENT_LIST", "VENUE", "GALLERY", "COUNTDOWN", "RSVP", "FOOTER"],
     version: 1,
     featured: true,
@@ -303,6 +303,7 @@ export interface InvitationEvent {
   date: string;
   time: string;
   venue: string;
+  dressCode?: string;
 }
 
 export interface InvitationContent {
@@ -318,12 +319,15 @@ export interface InvitationContent {
   story: string;
   families: { side: string; names: string }[];
   events: InvitationEvent[];
+  partnerOneBio?: string;
+  partnerTwoBio?: string;
+  contacts?: { name: string; phone: string }[];
 }
 
 export const sampleContent: InvitationContent = {
   heading: "Together with their families",
-  partnerOne: "Aarav",
-  partnerTwo: "Meera",
+  partnerOne: "Ras Malai",
+  partnerTwo: "Dino",
   joiner: "&",
   dateLabel: "Saturday, 14 February 2027",
   timeLabel: "7 PM onwards",

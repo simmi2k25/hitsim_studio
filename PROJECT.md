@@ -21,10 +21,23 @@ This is the living source of truth for the codebase. Update it whenever a decisi
 
 | Item | State |
 |---|---|
-| Active phase | **Phase 1 — Foundation & marketing: complete** (awaiting approval to start Phase 2) |
-| Last updated | 17 Dec 2026 |
+| Active phase | **Phase 1b — Customer workspace (preview mode): complete** (next: Phase 2 — Database & identity) |
+| Last updated | 18 Dec 2026 |
 | Hosting target | Render (web service) + Neon PostgreSQL |
-| Repo | Local git repo; Phase 1 committed |
+| Repo | github.com/simmi2k25/hitsim_studio (`main`); live at hitsimstudio.onrender.com |
+
+### What Phase 1b delivered (owner asked for the inside screens before database/sign-in)
+- **Workspace at `/dashboard`** with a "Preview mode" banner: drafts are saved in this browser only (`localStorage`) until accounts exist.
+  - My invitations (loading / empty / grid with live thumbnails + essentials progress).
+  - New invitation: pick a design (pre-selected from "Use this design"), names, optional date and city, live preview.
+  - Per-invitation tabs: **Overview** (checklist, functions, publishing note, delete with confirm), **Details** (names, bios, wording, date/venue, families, story, contacts; explicit save, unsaved-changes warning), **Events** (add/edit/delete functions, quick add Haldi/Mehendi/Sangeet/Wedding/Reception, sorted by date), **Design** (switch design keeping content, accent colour, show/hide/reorder sections, live invitation/mobile/desktop preview, autosave).
+- **Model** `src/features/weddings/model.ts` — Zod schemas + pure functions (create, events, sections, rendering, checklist). Reused unchanged by the database layer in Phase 2.
+- **Storage boundary** `repository.ts` (`WeddingRepository` interface + local implementation, validated reads, cross-tab sync) and `use-weddings.ts` hooks. Phase 2 swaps in a server implementation with ownership checks.
+- Renderer: sections render in the customer's order; bios, contacts, dress codes; preview-only placeholders; long names auto-shrink to fit the card.
+- Sample couple on all designs: **Ras Malai & Dino**.
+- Tests: 49 unit, 35 end-to-end (mobile + desktop), including the full create → details → events → design → reload → delete flow.
+
+**To restore the login gate in Phase 2:** change `designStartHref` in `src/lib/routes.ts` back to the `/register?callbackUrl=…` form, guard `/dashboard` in `proxy.ts` + server, and remove the preview banner.
 
 ### What Phase 1 delivered
 - **Public site (no login needed):** home, `/explore` (search + style/type/price filters in the URL, empty state), `/templates/[slug]` (invitation, mobile-site and desktop-site previews), pricing, how it works, FAQ, about, contact, legal (terms, privacy, refunds — drafts), 404.
@@ -43,7 +56,7 @@ This is the living source of truth for the codebase. Update it whenever a decisi
 
 ---|---|
 | Active phase | **Phase 0 — Architecture** (awaiting approval to start Phase 1) |
-| Last updated | 17 Dec 2026 |
+| Last updated | 18 Dec 2026 |
 | Hosting target | Render (web service) + Neon PostgreSQL |
 | Repo | Local git repo, one commit (`create-next-app` scaffold); later work not committed yet |
 

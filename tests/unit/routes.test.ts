@@ -2,11 +2,9 @@ import { describe, expect, it } from "vitest";
 import { designStartHref, newWeddingPath, safeCallbackUrl } from "@/lib/routes";
 
 describe("designStartHref", () => {
-  it("sends signed-out visitors to sign-up and back to the chosen design", () => {
-    const href = designStartHref("blush-blossom");
-    const url = new URL(href, "http://localhost");
-    expect(url.pathname).toBe("/register");
-    expect(url.searchParams.get("callbackUrl")).toBe(newWeddingPath("blush-blossom"));
+  it("opens the new-invitation flow with the design pre-selected (preview mode)", () => {
+    expect(designStartHref("blush-blossom")).toBe(newWeddingPath("blush-blossom"));
+    expect(newWeddingPath("blush blossom")).toBe("/dashboard/weddings/new?template=blush%20blossom");
   });
 });
 

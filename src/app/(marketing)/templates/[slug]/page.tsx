@@ -100,7 +100,7 @@ async function TemplateDetail({ params }: Pick<PageProps<"/templates/[slug]">, "
             }
             desktop={
               <BrowserFrame
-                url={`hitsim.studio/wedding/${content.partnerOne.toLowerCase()}-weds-${content.partnerTwo.toLowerCase()}`}
+                url={`hitsim.studio/wedding/${slugPart(content.partnerOne)}-weds-${slugPart(content.partnerTwo)}`}
                 label={`${template.name} desktop website preview`}
               >
                 <WeddingSite template={template} content={content} idPrefix="d" />
@@ -148,7 +148,7 @@ async function TemplateDetail({ params }: Pick<PageProps<"/templates/[slug]">, "
             </Link>
           </div>
           <p className="mt-3 text-xs text-muted-foreground">
-            Free to personalise and preview. A free account is needed to save your invitation.
+            Free to personalise and preview. You only pay when you publish.
           </p>
 
           <div className="mt-10 border-t border-line pt-8">
@@ -186,4 +186,8 @@ async function TemplateDetail({ params }: Pick<PageProps<"/templates/[slug]">, "
       </section>
     </div>
   );
+}
+
+function slugPart(name: string) {
+  return name.trim().toLowerCase().replace(/\s+/g, "-");
 }

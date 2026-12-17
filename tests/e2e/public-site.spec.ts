@@ -62,11 +62,11 @@ test("template detail switches between invitation, mobile and desktop previews",
   ).toBeDisabled();
 });
 
-test("'Use this design' asks visitors to sign up and remembers the design", async ({ page }) => {
+test("'Use this design' opens the editor with the design pre-selected", async ({ page }) => {
   await page.goto("/templates/blush-blossom");
   await page.getByRole("link", { name: "Use this design" }).click();
-  await expect(page).toHaveURL(/\/register\?callbackUrl=%2Fdashboard%2Fweddings%2Fnew%3Ftemplate%3Dblush-blossom/);
-  await expect(page.getByRole("status")).toContainText(/accounts are opening soon/i);
+  await expect(page).toHaveURL(/\/dashboard\/weddings\/new\?template=blush-blossom/);
+  await expect(page.getByRole("radio", { name: /Blush Blossom/ })).toBeChecked();
 });
 
 test("mobile menu opens and navigates", async ({ page, isMobile }) => {

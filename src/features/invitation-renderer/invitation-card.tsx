@@ -3,11 +3,25 @@ import { cn } from "@/lib/utils";
 import type { InvitationContent, TemplateDefinition } from "@/lib/templates";
 import { TemplateArt } from "./art";
 
-const nameStyles: Record<TemplateDefinition["theme"]["nameFont"], { className: string; size: string }> = {
-  display: { className: "font-display font-semibold uppercase tracking-[0.08em]", size: "10cqw" },
-  script: { className: "font-script", size: "14cqw" },
-  editorial: { className: "font-editorial italic", size: "10.5cqw" },
+/**
+ * Name styles. `size` is the preferred size in cqw (card-width units); `charWidth`
+ * is the font's average glyph width in em, used to shrink long names to fit.
+ */
+const nameStyles: Record<TemplateDefinition["theme"]["nameFont"], { className: string; size: number; charWidth: number }> = {
+  display: { className: "font-display font-semibold uppercase tracking-[0.08em]", size: 10, charWidth: 0.78 },
+  script: { className: "font-script", size: 14, charWidth: 0.5 },
+  editorial: { className: "font-editorial italic", size: 10.5, charWidth: 0.55 },
 };
+
+/**
+ * Largest size (cqw) at which the longer name fits on one line of the text area,
+ * never above the design's preferred size and never below a legible minimum.
+ */
+export function fitNameSize(names: string[], style: { size: number; charWidth: number }, inset: number) {
+  const available = (100 - 2 * inset) * 0.94; // small safety margin
+  const longest = Math.max(1, ...names.map((n) => n.trim().length));
+  return Math.max(style.size * 0.55, Math.min(style.size, available / (longest * style.charWidth)));
+}
 
 /**
  * The 9:16 invitation "card" — the cover a guest sees first.
@@ -27,6 +41,7 @@ export function InvitationCard({
 }) {
   const { theme, textArea } = template;
   const names = nameStyles[theme.nameFont];
+  const nameSize = `${fitNameSize([content.partnerOne, content.partnerTwo], names, textArea.inset).toFixed(2)}cqw`;
   const area: CSSProperties = {
     top: `${textArea.top}%`,
     bottom: `${100 - textArea.bottom}%`,
@@ -50,13 +65,13 @@ export function InvitationCard({
         >
           {content.heading}
         </p>
-        <p className={cn("mt-[3cqw] leading-[1.05]", names.className)} style={{ fontSize: names.size }}>
+        <p className={cn("mt-[3cqw] leading-[1.05]", names.className)} style={{ fontSize: nameSize }}>
           {content.partnerOne}
         </p>
         <p className="font-script leading-none" style={{ fontSize: "7.5cqw", color: theme.accent }}>
           {content.joiner}
         </p>
-        <p className={cn("leading-[1.05]", names.className)} style={{ fontSize: names.size }}>
+        <p className={cn("leading-[1.05]", names.className)} style={{ fontSize: nameSize }}>
           {content.partnerTwo}
         </p>
         <svg viewBox="0 0 120 10" className="my-[3cqw] w-[34cqw]" aria-hidden="true">

@@ -11,11 +11,14 @@ export function AccountsComingSoon({ title }: { title: string }) {
         <Clock className="size-6 text-rose-dark" aria-hidden />
         <p className="mt-3 font-medium">Accounts are opening soon</p>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-          Sign-up and sign-in are being finished. Until then you can browse every design and preview it on phone and
-          desktop — no account needed.
+          Sign-up and sign-in are being finished. Until then you can browse every design and start customising one —
+          your drafts are saved in this browser.
         </p>
       </div>
-      <Link href="/explore" className={buttonVariants({ size: "lg", className: "mt-6 w-full" })}>
+      <Link href="/dashboard" className={buttonVariants({ size: "lg", className: "mt-6 w-full" })}>
+        Try the editor in preview mode
+      </Link>
+      <Link href="/explore" className={buttonVariants({ size: "lg", variant: "outline", className: "mt-3 w-full" })}>
         Browse designs
       </Link>
       <Link href="/" className="mt-4 block text-center text-sm text-muted-foreground hover:text-rose-dark">
