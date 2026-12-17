@@ -1,9 +1,11 @@
 /**
- * Original vector artwork for the launch templates.
- * Every shape here is drawn in code for Hitsim Studio — no third-party artwork —
- * so these templates carry no licensing risk. Canvas: 360 × 640 (9:16).
+ * Artwork for the launch templates. Canvas: 360 × 640 (9:16).
+ * Most shapes are drawn in code for Hitsim Studio. Some designs also layer in
+ * Pixabay elements from /public/art (Pixabay Content License: free commercial
+ * use, no attribution, never sold on their own). Sources are listed in ASSETS.md.
  */
 import type { ArtKey } from "@/lib/templates";
+import { TRADITION_ART } from "./art-traditions";
 
 type P = { x: number; y: number };
 const W = 360;
@@ -14,28 +16,6 @@ const H = 640;
 function petalPath(r: number) {
   // Cherry-blossom petal with a notched tip
   return `M0 0 C ${-r * 0.55} ${-r * 0.3} ${-r * 0.6} ${-r * 0.95} ${-r * 0.14} ${-r} Q 0 ${-r * 0.86} ${r * 0.14} ${-r} C ${r * 0.6} ${-r * 0.95} ${r * 0.55} ${-r * 0.3} 0 0 Z`;
-}
-
-function Blossom({ x, y, r, fill, edge, rot = 0 }: P & { r: number; fill: string; edge: string; rot?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <path key={i} d={petalPath(r)} fill={fill} stroke={edge} strokeWidth={0.6} transform={`rotate(${i * 72})`} />
-      ))}
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const a = (i * 45 * Math.PI) / 180;
-        const ex = Math.cos(a) * r * 0.48;
-        const ey = Math.sin(a) * r * 0.48;
-        return (
-          <g key={i}>
-            <line x1={0} y1={0} x2={ex} y2={ey} stroke="#a83a55" strokeWidth={0.6} />
-            <circle cx={ex} cy={ey} r={r * 0.06} fill="#e0b13c" />
-          </g>
-        );
-      })}
-      <circle r={r * 0.2} fill="#a83a55" />
-    </g>
-  );
 }
 
 function Leaf({ x, y, len, rot, fill, vein = true }: P & { len: number; rot: number; fill: string; vein?: boolean }) {
@@ -89,6 +69,30 @@ function Marigold({ x, y, r, tone }: P & { r: number; tone: "orange" | "yellow" 
   );
 }
 
+/** A licensed stock element from /public/art, placed in canvas units. */
+function Stock({
+  file,
+  x,
+  y,
+  w,
+  h,
+  ...rest
+}: P & { file: string; w: number; h: number } & Omit<React.SVGProps<SVGImageElement>, "x" | "y" | "href">) {
+  return <image href={`/art/${file}`} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid meet" {...rest} />;
+}
+
+/** Recolours an element to a single palette colour, keeping its shape. */
+function Tint({ id, color }: { id: string; color: string }) {
+  return (
+    <filter id={id} colorInterpolationFilters="sRGB">
+      <feFlood floodColor={color} />
+      <feComposite in2="SourceAlpha" operator="in" />
+    </filter>
+  );
+}
+
+const mirror = `matrix(-1 0 0 1 ${W} 0)`;
+
 /* ------------------------------ templates ------------------------------ */
 
 function IvoryArt() {
@@ -131,30 +135,7 @@ function IvoryArt() {
 }
 
 function BlossomArt() {
-  const branch = (
-    <g>
-      <path d="M-20 60 C 40 40, 90 18, 190 6" stroke="#6b4a42" strokeWidth={4.5} fill="none" strokeLinecap="round" />
-      <path d="M60 36 C 70 70, 60 100, 28 130" stroke="#6b4a42" strokeWidth={2.6} fill="none" strokeLinecap="round" />
-      <path d="M120 22 C 135 40, 150 52, 175 58" stroke="#6b4a42" strokeWidth={2} fill="none" strokeLinecap="round" />
-      <Leaf x={150} y={14} len={22} rot={-25} fill="#8ca36d" />
-      <Leaf x={70} y={70} len={18} rot={120} fill="#8ca36d" />
-      <Blossom x={30} y={44} r={24} fill="#f6c9d2" edge="#e59aab" rot={8} />
-      <Blossom x={82} y={28} r={19} fill="#f9d8de" edge="#e9a6b5" rot={30} />
-      <Blossom x={118} y={58} r={21} fill="#f3b8c5" edge="#dd8ea1" rot={-12} />
-      <Blossom x={50} y={96} r={17} fill="#fbe0e5" edge="#e9a6b5" rot={50} />
-      <Blossom x={160} y={34} r={14} fill="#f6c9d2" edge="#e59aab" rot={15} />
-      <Blossom x={22} y={136} r={16} fill="#f3b8c5" edge="#dd8ea1" rot={-30} />
-      <Blossom x={176} y={60} r={10} fill="#fbe0e5" edge="#e9a6b5" />
-      {[
-        [198, 4],
-        [96, 92],
-        [8, 160],
-        [138, 10],
-      ].map(([bx, by], i) => (
-        <ellipse key={i} cx={bx} cy={by} rx={4.5} ry={6.5} fill="#c43d63" transform={`rotate(${i * 40 - 30} ${bx} ${by})`} />
-      ))}
-    </g>
-  );
+  const branch = <Stock file="blush-branch.webp" x={-34} y={6} w={270} h={88} transform="rotate(-12 100 50)" />;
   const fallingPetals: [number, number, number][] = [
     [250, 90, 20], [300, 150, -40], [220, 170, 60], [320, 260, 10], [40, 230, -20],
     [70, 420, 45], [30, 330, 80], [300, 400, -60], [120, 520, 30], [200, 600, -10],
@@ -234,13 +215,11 @@ function MarigoldArt() {
         <path d="M-46 4 Q0 22 46 4" stroke="#3f7a3a" strokeWidth={3} fill="none" strokeLinecap="round" />
       </g>
       {/* Diyas */}
+      <defs>
+        <Tint id="mg-gold" color="#c27a12" />
+      </defs>
       {[78, 282].map((x) => (
-        <g key={x} transform={`translate(${x} 598)`}>
-          <ellipse cx={0} cy={-18} rx={4} ry={9} fill="#f7b733" />
-          <ellipse cx={0} cy={-16} rx={2} ry={5} fill="#fff1b8" />
-          <path d="M-18 -6 Q0 14 18 -6 Z" fill="#b5541c" />
-          <path d="M-18 -6 L18 -6" stroke="#7a1f2b" strokeWidth={1.4} />
-        </g>
+        <Stock key={x} file="diya.webp" x={x - 25} y={552} w={50} h={54} filter="url(#mg-gold)" />
       ))}
     </>
   );
@@ -370,18 +349,13 @@ function PastelArt() {
   return (
     <>
       <rect width={W} height={H} fill="#f7f3ee" />
-      <rect x={-40} y={-120} width={170} height={270} rx={85} fill="#c9d3be" />
-      <circle cx={322} cy={40} r={74} fill="#f1d3cf" />
-      <circle cx={262} cy={118} r={22} fill="#f4e3b5" />
-      <circle cx={322} cy={40} r={92} fill="none" stroke="#c4a4a0" strokeWidth={0.8} />
-      <circle cx={30} cy={612} r={86} fill="#dcd6ea" />
-      <rect x={250} y={500} width={150} height={260} rx={75} fill="#ebc9c2" />
-      <circle cx={92} cy={540} r={16} fill="#f4e3b5" />
-      <rect x={-20} y={170} width={64} height={2} fill="#8a9a7b" />
-      <rect x={316} y={470} width={64} height={2} fill="#c48a8f" />
+      <Stock file="pastel-shapes.webp" x={-140} y={0} w={640} h={640} opacity={0.6} />
+      {/* Soft arch behind the wording */}
+      <rect x={42} y={132} width={276} height={388} rx={138} fill="#f8f5f1" opacity={0.9} />
+      <rect x={50} y={140} width={260} height={372} rx={130} fill="none" stroke="#8a9a7b" strokeWidth={0.8} />
       {[
-        [300, 210],
-        [52, 480],
+        [300, 150],
+        [52, 560],
         [196, 600],
       ].map(([x, y], i) => (
         <path key={i} d={`M${x} ${y - 7} L${x + 2} ${y - 2} L${x + 7} ${y} L${x + 2} ${y + 2} L${x} ${y + 7} L${x - 2} ${y + 2} L${x - 7} ${y} L${x - 2} ${y - 2} Z`} fill="#b9a46a" />
@@ -391,25 +365,12 @@ function PastelArt() {
 }
 
 function SeasideArt() {
-  const bigCluster = (x: number, y: number, scale: number) => (
-    <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <Leaf x={-10} y={0} len={36} rot={160} fill="#8aa88a" />
-      <Leaf x={10} y={4} len={40} rot={20} fill="#9fba98" />
-      <Leaf x={0} y={10} len={34} rot={100} fill="#7f9c80" />
-      <Leaf x={20} y={-6} len={30} rot={-30} fill="#9fba98" />
-      {[
-        [-14, -4, 13, "#f6eee6", "#e8dbcf"],
-        [6, -10, 16, "#f0b7b4", "#f8d6d2"],
-        [26, 4, 12, "#e8999f", "#f3c0c2"],
-        [-2, 12, 11, "#fbf6ef", "#eadfd2"],
-        [-30, 8, 9, "#f0b7b4", "#f8d6d2"],
-      ].map(([cx, cy, r, o, i], k) => (
-        <Rose key={k} x={cx as number} y={cy as number} r={r as number} outer={o as string} inner={i as string} />
-      ))}
-      {Array.from({ length: 7 }, (_, k) => (
-        <circle key={k} cx={40 + (k % 3) * 5} cy={-10 + k * 4} r={2.6} fill="#ffffff" stroke="#e6d9cc" strokeWidth={0.5} />
-      ))}
-    </g>
+  const roses = (
+    <>
+      <Stock file="seaside-roses.webp" x={-6} y={40} w={132} h={93} />
+      <Stock file="seaside-roses.webp" x={10} y={318} w={66} h={47} />
+      <Stock file="seaside-roses-tall.webp" x={-10} y={478} w={104} h={162} />
+    </>
   );
   return (
     <>
@@ -460,13 +421,8 @@ function SeasideArt() {
       <path d="M48 110 C 60 220, 70 300, 56 400" stroke="#ead9c3" strokeWidth={1} fill="none" />
       <path d="M312 110 C 300 220, 290 300, 304 400" stroke="#ead9c3" strokeWidth={1} fill="none" />
 
-      {bigCluster(62, 70, 1.25)}
-      {bigCluster(118, 62, 0.8)}
-      {bigCluster(298, 72, 1.05)}
-      {bigCluster(62, 338, 0.7)}
-      {bigCluster(298, 338, 0.7)}
-      {bigCluster(40, 570, 1.2)}
-      {bigCluster(320, 570, 1.2)}
+      {roses}
+      <g transform={mirror}>{roses}</g>
     </>
   );
 }
@@ -508,14 +464,6 @@ function NoirArt() {
       </g>
     );
   };
-  const corner = (x: number, y: number, sx: number, sy: number) => (
-    <g transform={`translate(${x} ${y}) scale(${sx} ${sy})`} stroke={gold} fill="none" strokeWidth={0.8}>
-      <path d="M0 40 L0 0 L40 0" />
-      <path d="M8 30 L8 8 L30 8" />
-      <path d="M16 20 L16 16 L20 16" />
-      <path d="M0 0 L22 22" strokeWidth={0.5} />
-    </g>
-  );
   const dust: [number, number, number][] = [
     [60, 210, 1.2], [300, 230, 0.9], [84, 420, 1], [276, 450, 1.3], [180, 210, 0.7], [40, 330, 0.8], [322, 340, 0.8],
   ];
@@ -527,14 +475,23 @@ function NoirArt() {
           <stop offset="0.5" stopColor="#1f1d1c" />
           <stop offset="1" stopColor="#151413" />
         </linearGradient>
+        <pattern id="nr-fans" width={180} height={101} patternUnits="userSpaceOnUse">
+          <image href="/art/deco-fans.webp" width={180} height={101} />
+        </pattern>
+        <Tint id="nr-gold" color={gold} />
+        <clipPath id="nr-top">
+          <rect width={W} height={150} />
+        </clipPath>
+        <clipPath id="nr-bottom">
+          <rect y={H - 150} width={W} height={150} />
+        </clipPath>
       </defs>
       <rect width={W} height={H} fill="url(#nr-bg)" />
+      <rect width={W} height={H} fill="url(#nr-fans)" opacity={0.07} />
       <rect x={18} y={18} width={W - 36} height={H - 36} fill="none" stroke={gold} strokeWidth={0.9} />
       <rect x={25} y={25} width={W - 50} height={H - 50} fill="none" stroke={gold} strokeWidth={0.4} />
-      {corner(34, 34, 1, 1)}
-      {corner(W - 34, 34, -1, 1)}
-      {corner(34, H - 34, 1, -1)}
-      {corner(W - 34, H - 34, -1, -1)}
+      <Stock file="deco-frame.webp" x={33} y={33} w={294} h={274} filter="url(#nr-gold)" clipPath="url(#nr-top)" />
+      <Stock file="deco-frame.webp" x={33} y={H - 33 - 274} w={294} h={274} filter="url(#nr-gold)" clipPath="url(#nr-bottom)" />
       {fan(180, 148, true)}
       {fan(180, 528, false)}
       <line x1={110} y1={148} x2={250} y2={148} stroke={gold} strokeWidth={0.8} />
@@ -571,29 +528,9 @@ function StorybookArt() {
       <rect x={38} y={52} width={284} height={556} rx={142} fill="#fff6ec" />
       <rect x={46} y={60} width={268} height={540} rx={134} fill="none" stroke="#e4c08a" strokeWidth={0.8} />
 
-      {/* Illustrated chhatri pavilion */}
-      <g stroke="#a7743e" strokeWidth={0.9}>
-        <ellipse cx={180} cy={268} rx={92} ry={9} fill="#e9d7bd" stroke="none" />
-        <rect x={104} y={246} width={152} height={14} fill="#ecd1ac" />
-        <rect x={112} y={238} width={136} height={8} fill="#f3dfc2" />
-        {[120, 158, 196, 234].map((x) => (
-          <rect key={x} x={x - 4} y={176} width={8} height={62} fill="#f1d6ad" />
-        ))}
-        {[139, 177, 215].map((x) => (
-          <path key={x} d={`M${x - 15} 238 L${x - 15} 196 Q${x} 178 ${x + 15} 196 L${x + 15} 238`} fill="#fbe9d2" />
-        ))}
-        <rect x={96} y={166} width={168} height={10} fill="#e7c08a" />
-        <path d="M100 166 L260 166 L248 158 L112 158 Z" fill="#f1d6ad" />
-        <path d="M128 158 Q128 100 180 92 Q232 100 232 158 Z" fill="#efc15e" />
-        <path d="M150 158 Q150 112 180 104" fill="none" stroke="#fff1c9" strokeWidth={2} opacity={0.7} />
-        <line x1={180} y1={92} x2={180} y2={74} />
-        <circle cx={180} cy={72} r={3.5} fill="#efc15e" />
-        <circle cx={180} cy={82} r={2.4} fill="#efc15e" />
-      </g>
-      {/* Garland along the slab */}
-      {Array.from({ length: 11 }, (_, i) => (
-        <circle key={i} cx={104 + i * 15.2} cy={178 + Math.sin((i / 10) * Math.PI) * 8} r={3.6} fill={i % 2 ? "#f08ba0" : "#fbd1a8"} />
-      ))}
+      {/* Chhatri pavilion */}
+      <ellipse cx={180} cy={264} rx={86} ry={8} fill="#e9d7bd" />
+      <Stock file="chhatri.webp" x={104} y={84} w={152} h={177} />
       {peony(102, 246, 0.6, 10)}
       {peony(258, 246, 0.6, -20)}
       {peony(324, 66, 1.1, 30)}
@@ -612,6 +549,7 @@ const ART: Record<ArtKey, () => React.ReactElement> = {
   seaside: SeasideArt,
   noir: NoirArt,
   storybook: StorybookArt,
+  ...TRADITION_ART,
 };
 
 export function TemplateArt({ art }: { art: ArtKey }) {

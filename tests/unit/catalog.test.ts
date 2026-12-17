@@ -62,3 +62,28 @@ describe("exploreHref", () => {
     expect(hasActiveFilters({ q: "rose" })).toBe(true);
   });
 });
+
+describe("tradition filter", () => {
+  it("shows only designs made for that tradition", () => {
+    const sikh = filterTemplates(parseExploreFilters({ tradition: "sikh" }));
+    expect(sikh.map((t) => t.slug)).toEqual(["phulkari-anand"]);
+    expect(filterTemplates({ tradition: "muslim" }).every((t) => t.tradition === "muslim")).toBe(true);
+  });
+
+  it("ignores unknown traditions and counts as an active filter", () => {
+    expect(parseExploreFilters({ tradition: "martian" }).tradition).toBeUndefined();
+    expect(hasActiveFilters({ tradition: "christian" })).toBe(true);
+    expect(exploreHref({}, { tradition: "south-indian" })).toBe("/explore?tradition=south-indian");
+  });
+
+  it("finds designs by searching the tradition name", () => {
+    expect(filterTemplates({ q: "christian" }).map((t) => t.slug)).toContain("chapel-vows");
+  });
+});
+
+describe("tradition collection", () => {
+  it("every design has a tradition and unique slug", () => {
+    expect(new Set(templates.map((t) => t.slug)).size).toBe(templates.length);
+    for (const t of templates) expect(t.tradition).toBeTruthy();
+  });
+});

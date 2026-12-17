@@ -1,11 +1,12 @@
 import { z } from "zod";
-import { CATEGORIES, templates, type TemplateDefinition } from "./templates";
+import { CATEGORIES, TRADITIONS, templates, type TemplateDefinition } from "./templates";
 
 /**
  * Explore filters. Parsed from untrusted URL search params with Zod;
  * anything invalid falls back to "no filter" instead of erroring.
  */
 const categoryIds = CATEGORIES.map((c) => c.id) as [string, ...string[]];
+const traditionIds = TRADITIONS.map((t) => t.id) as [string, ...string[]];
 
 export const PRICE_BANDS = [
   { id: "free", label: "Free", min: 0, max: 0 },
@@ -19,6 +20,7 @@ const first = (v: unknown) => (Array.isArray(v) ? v[0] : v);
 export const exploreFiltersSchema = z.object({
   q: z.preprocess(first, z.string().trim().max(60).optional()).catch(undefined),
   category: z.preprocess(first, z.enum(categoryIds).optional()).catch(undefined),
+  tradition: z.preprocess(first, z.enum(traditionIds).optional()).catch(undefined),
   tier: z.preprocess(first, z.enum(["free", "premium"]).optional()).catch(undefined),
   price: z.preprocess(first, z.enum(priceIds).optional()).catch(undefined),
 });
@@ -34,10 +36,12 @@ export function filterTemplates(filters: ExploreFilters, source: TemplateDefinit
   const band = PRICE_BANDS.find((b) => b.id === filters.price);
   return source.filter((t) => {
     if (filters.category && t.category !== filters.category) return false;
+    if (filters.tradition && t.tradition !== filters.tradition) return false;
     if (filters.tier && t.tier !== filters.tier) return false;
     if (band && (t.pricePaise < band.min || t.pricePaise > band.max)) return false;
     if (q) {
-      const haystack = [t.name, t.descriptor, t.description, t.category, ...t.styles].join(" ").toLowerCase();
+      const tradition = TRADITIONS.find((x) => x.id === t.tradition)?.label ?? "";
+      const haystack = [t.name, t.descriptor, t.description, t.category, tradition, ...t.styles].join(" ").toLowerCase();
       if (!haystack.includes(q)) return false;
     }
     return true;
@@ -54,5 +58,5 @@ export function exploreHref(current: ExploreFilters, patch: Partial<ExploreFilte
 }
 
 export function hasActiveFilters(f: ExploreFilters) {
-  return Boolean(f.q || f.category || f.tier || f.price);
+  return Boolean(f.q || f.category || f.tradition || f.tier || f.price);
 }

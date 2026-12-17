@@ -26,6 +26,11 @@ This is the living source of truth for the codebase. Update it whenever a decisi
 | Hosting target | Render (web service) + Neon PostgreSQL |
 | Repo | github.com/simmi2k25/hitsim_studio (`main`); live at hitsimstudio.onrender.com |
 
+### Design collection (18 Dec 2026)
+- 14 designs. Six new ones are made for a tradition or mood: **Kumkum Patrika** (Hindu), **Noor Nikah** (Muslim), **Phulkari** (Sikh), **Kanjivaram** (South Indian), **Chapel Vows** (Christian, free), **Taaron Ki Raat** (sangeet / any ceremony). Artwork is original SVG in `art-traditions.tsx`.
+- Every design has a `tradition`; Explore has a **Tradition** filter (`?tradition=`), and search matches tradition names.
+- Six of the first eight designs layer in Pixabay elements (see ASSETS.md).
+
 ### What Phase 1b delivered (owner asked for the inside screens before database/sign-in)
 - **Workspace at `/dashboard`** with a "Preview mode" banner: drafts are saved in this browser only (`localStorage`) until accounts exist.
   - My invitations (loading / empty / grid with live thumbnails + essentials progress).

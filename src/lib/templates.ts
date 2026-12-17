@@ -46,7 +46,32 @@ export const CATEGORIES = [
 ] as const;
 export type TemplateCategory = (typeof CATEGORIES)[number]["id"];
 
-export type ArtKey = "ivory" | "blossom" | "marigold" | "jharokha" | "pastel" | "seaside" | "noir" | "storybook";
+/** Wedding tradition a design is made for ("universal" suits any ceremony). */
+export const TRADITIONS = [
+  { id: "hindu", label: "Hindu" },
+  { id: "muslim", label: "Muslim" },
+  { id: "sikh", label: "Sikh" },
+  { id: "christian", label: "Christian" },
+  { id: "south-indian", label: "South Indian" },
+  { id: "universal", label: "Any ceremony" },
+] as const;
+export type TemplateTradition = (typeof TRADITIONS)[number]["id"];
+
+export type ArtKey =
+  | "ivory"
+  | "blossom"
+  | "marigold"
+  | "jharokha"
+  | "pastel"
+  | "seaside"
+  | "noir"
+  | "storybook"
+  | "kumkum"
+  | "nikah"
+  | "phulkari"
+  | "kanjivaram"
+  | "chapel"
+  | "taare";
 
 export interface TemplateTheme {
   /** Main text colour on the card */
@@ -67,6 +92,7 @@ export interface TemplateDefinition {
   slug: string;
   name: string;
   category: TemplateCategory;
+  tradition: TemplateTradition;
   styles: string[];
   descriptor: string;
   description: string;
@@ -87,6 +113,7 @@ export const templates: TemplateDefinition[] = [
     slug: "jharokha-sunset",
     name: "Jharokha Sunset",
     category: "royal",
+    tradition: "hindu",
     styles: ["Palace", "Lake view", "Arches"],
     descriptor: "Scalloped palace arch over a golden lake at dusk",
     description:
@@ -111,6 +138,7 @@ export const templates: TemplateDefinition[] = [
     slug: "marigold-mandap",
     name: "Marigold Mandap",
     category: "traditional",
+    tradition: "hindu",
     styles: ["Marigold", "Toran", "Festive"],
     descriptor: "Marigold torans, mango leaves and a blooming lotus",
     description:
@@ -135,6 +163,7 @@ export const templates: TemplateDefinition[] = [
     slug: "blush-blossom",
     name: "Blush Blossom",
     category: "floral",
+    tradition: "universal",
     styles: ["Botanical", "Soft pink", "Romantic"],
     descriptor: "Cherry blossoms drifting over a soft blush canvas",
     description:
@@ -159,6 +188,7 @@ export const templates: TemplateDefinition[] = [
     slug: "seaside-vows",
     name: "Seaside Vows",
     category: "destination",
+    tradition: "universal",
     styles: ["Beach", "Watercolour", "Drapes"],
     descriptor: "A floral arch and flowing drapes beside the sea",
     description:
@@ -183,6 +213,7 @@ export const templates: TemplateDefinition[] = [
     slug: "ivory-whisper",
     name: "Ivory Whisper",
     category: "minimal",
+    tradition: "universal",
     styles: ["Minimal", "Serif", "Classic"],
     descriptor: "Quiet whitespace with a fine gilded frame",
     description:
@@ -207,6 +238,7 @@ export const templates: TemplateDefinition[] = [
     slug: "pastel-geometry",
     name: "Pastel Geometry",
     category: "floral",
+    tradition: "universal",
     styles: ["Geometric", "Pastel", "Contemporary"],
     descriptor: "Playful pastel arches and circles, cleanly composed",
     description:
@@ -231,6 +263,7 @@ export const templates: TemplateDefinition[] = [
     slug: "noir-gilded",
     name: "Noir Gilded",
     category: "modern",
+    tradition: "universal",
     styles: ["Art deco", "Black & gold", "Evening"],
     descriptor: "Charcoal and gold art-deco lines for a black-tie evening",
     description:
@@ -255,6 +288,7 @@ export const templates: TemplateDefinition[] = [
     slug: "storybook-chhatri",
     name: "Storybook Chhatri",
     category: "illustrated",
+    tradition: "universal",
     styles: ["Illustrated", "Peach", "Chhatri"],
     descriptor: "A hand-drawn chhatri pavilion inside a soft peach oval",
     description:
@@ -272,6 +306,114 @@ export const templates: TemplateDefinition[] = [
     },
     textArea: { top: 45, bottom: 86, inset: 20 },
     sections: ["COVER", "COUPLE", "FAMILY", "STORY", "EVENT_LIST", "VENUE", "GALLERY", "RSVP", "FOOTER"],
+    version: 1,
+    featured: false,
+  },
+  {
+    slug: "kumkum-patrika",
+    name: "Kumkum Patrika",
+    category: "traditional",
+    tradition: "hindu",
+    styles: ["Sindoor red", "Kalash", "Gold"],
+    descriptor: "Sindoor red and gold, with a kalash of mango leaves",
+    description:
+      "The family wedding card, done properly: a deep kumkum-red invitation with gold borders, a kalash crowned with mango leaves and a row of diyas. Blessings come first, then your names — the way the elders like it.",
+    pricePaise: 69900,
+    tier: "premium",
+    art: "kumkum",
+    theme: { ink: "#f8e7c4", accent: "#e2b85c", soft: "#f0cfa0", page: "#fbf3e8", pageAlt: "#f6e2d2", nameFont: "display" },
+    textArea: { top: 29, bottom: 83, inset: 14 },
+    sections: ["COVER", "FAMILY", "COUPLE", "EVENT_LIST", "VENUE", "COUNTDOWN", "RSVP", "CONTACT", "FOOTER"],
+    version: 1,
+    featured: true,
+  },
+  {
+    slug: "noor-nikah",
+    name: "Noor Nikah",
+    category: "royal",
+    tradition: "muslim",
+    styles: ["Emerald", "Jaali", "Lanterns"],
+    descriptor: "Emerald and gold, a pointed arch and glowing lanterns",
+    description:
+      "A graceful Nikah invitation in deep emerald: a gold pointed arch, a jaali lattice, hanging lanterns and a crescent moon. Room for the Bismillah, both families, and every function from Mehendi to Walima.",
+    pricePaise: 99900,
+    tier: "premium",
+    art: "nikah",
+    theme: { ink: "#f4ecd8", accent: "#d8b56d", soft: "#cfdccf", page: "#f6f3ea", pageAlt: "#e5eee8", nameFont: "script" },
+    textArea: { top: 30, bottom: 84, inset: 17 },
+    sections: ["COVER", "FAMILY", "COUPLE", "EVENT_LIST", "VENUE", "COUNTDOWN", "RSVP", "CONTACT", "FOOTER"],
+    version: 1,
+    featured: true,
+  },
+  {
+    slug: "phulkari-anand",
+    name: "Phulkari",
+    category: "traditional",
+    tradition: "sikh",
+    styles: ["Phulkari", "Embroidery", "Bright"],
+    descriptor: "Bright phulkari embroidery bands on a warm cream card",
+    description:
+      "Inspired by the hand-embroidered phulkari dupatta: bold bands of magenta, saffron and gold stitched across the top and bottom, with a calm cream centre for your Anand Karaj details.",
+    pricePaise: 69900,
+    tier: "premium",
+    art: "phulkari",
+    theme: { ink: "#5a1a24", accent: "#c2185b", soft: "#7a4b3a", page: "#fff8ec", pageAlt: "#fbe8d4", nameFont: "display" },
+    textArea: { top: 22, bottom: 79, inset: 13 },
+    sections: ["COVER", "COUPLE", "FAMILY", "EVENT_LIST", "VENUE", "GALLERY", "RSVP", "CONTACT", "FOOTER"],
+    version: 1,
+    featured: true,
+  },
+  {
+    slug: "kanjivaram-kalyanam",
+    name: "Kanjivaram",
+    category: "traditional",
+    tradition: "south-indian",
+    styles: ["Silk saree", "Temple border", "Jasmine"],
+    descriptor: "Ivory silk with a maroon-and-gold temple border",
+    description:
+      "Woven like a Kanjivaram silk saree: an ivory body, a maroon border with gold zari and temple spikes, strings of jasmine and a faint kolam. Made for South Indian weddings, muhurtham to reception.",
+    pricePaise: 99900,
+    tier: "premium",
+    art: "kanjivaram",
+    theme: { ink: "#5c1428", accent: "#b8862b", soft: "#7a5a48", page: "#fdf8ec", pageAlt: "#f6e9cf", nameFont: "display" },
+    textArea: { top: 22, bottom: 80, inset: 17 },
+    sections: ["COVER", "FAMILY", "COUPLE", "EVENT_LIST", "VENUE", "GALLERY", "COUNTDOWN", "RSVP", "CONTACT", "FOOTER"],
+    version: 1,
+    featured: false,
+  },
+  {
+    slug: "chapel-vows",
+    name: "Chapel Vows",
+    category: "minimal",
+    tradition: "christian",
+    styles: ["Church", "Stained glass", "Olive"],
+    descriptor: "A stained-glass rose window and olive branches",
+    description:
+      "Soft and serene for a church wedding: a pastel stained-glass rose window under a gothic arch, with olive branches below. Space for a favourite verse, the ceremony and the reception.",
+    pricePaise: 0,
+    tier: "free",
+    art: "chapel",
+    theme: { ink: "#3d4038", accent: "#9c8a55", soft: "#6c7065", page: "#f8f7f2", pageAlt: "#eceee4", nameFont: "script" },
+    textArea: { top: 36, bottom: 82, inset: 16 },
+    sections: ["COVER", "COUPLE", "STORY", "EVENT_LIST", "VENUE", "GALLERY", "RSVP", "CONTACT", "FOOTER"],
+    version: 1,
+    featured: false,
+  },
+  {
+    slug: "taaron-ki-raat",
+    name: "Taaron Ki Raat",
+    category: "modern",
+    tradition: "universal",
+    styles: ["Night sky", "String lights", "Sangeet"],
+    descriptor: "Fairy lights and stars over a sleeping city",
+    description:
+      "For nights that go on till dawn: an indigo sky full of stars, strings of warm fairy lights and a crescent moon over a haveli skyline. Perfect for a sangeet, cocktail night or an evening wedding.",
+    pricePaise: 79900,
+    tier: "premium",
+    art: "taare",
+    theme: { ink: "#f6eedb", accent: "#f0c674", soft: "#c9c3e0", page: "#f5f3fa", pageAlt: "#e7e3f3", nameFont: "editorial" },
+    textArea: { top: 31, bottom: 81, inset: 14 },
+    sections: ["COVER", "COUPLE", "STORY", "EVENT_LIST", "VENUE", "GALLERY", "COUNTDOWN", "RSVP", "FOOTER"],
     version: 1,
     featured: false,
   },
@@ -362,6 +504,18 @@ export function sampleFor(t: TemplateDefinition): InvitationContent {
       return { ...sampleContent, heading: "Together with their families", venueName: "Rose Garden Estate", venueCity: "Jaipur" };
     case "pastel":
       return { ...sampleContent, heading: "Join us as we say I do", venueName: "The Glasshouse", venueCity: "Bengaluru" };
+    case "kumkum":
+      return { ...sampleContent, blessing: "॥ श्री गणेशाय नमः ॥", heading: "With the blessings of our elders", joiner: "weds", venueName: "Shubh Vatika", venueCity: "Varanasi" };
+    case "nikah":
+      return { ...sampleContent, blessing: "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ", heading: "Invite you to the Nikah of", venueName: "Noor Mahal Gardens", venueCity: "Hyderabad", timeLabel: "After Maghrib" };
+    case "phulkari":
+      return { ...sampleContent, blessing: "ੴ", heading: "With Waheguru's blessings, the Anand Karaj of", venueName: "Gurdwara Sahib, Model Town", venueCity: "Amritsar", timeLabel: "10 AM" };
+    case "kanjivaram":
+      return { ...sampleContent, blessing: "Subha Muhurtham", heading: "With the blessings of the Almighty", joiner: "weds", venueName: "Sri Lakshmi Kalyana Mandapam", venueCity: "Chennai", timeLabel: "Muhurtham 9:15 AM" };
+    case "chapel":
+      return { ...sampleContent, blessing: "“Love is patient, love is kind”", heading: "Invite you to the holy matrimony of", venueName: "St. Mary's Church", venueCity: "Kochi", timeLabel: "4 PM, followed by reception" };
+    case "taare":
+      return { ...sampleContent, heading: "Dance with us under the stars", joiner: "&", venueName: "The Terrace, Umaid Haveli", venueCity: "Jodhpur", timeLabel: "8 PM till late" };
     default:
       return sampleContent;
   }

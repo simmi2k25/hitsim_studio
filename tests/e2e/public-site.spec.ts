@@ -32,12 +32,17 @@ test("unknown template shows the not-found page and is never indexed", async ({ 
 
 test("explore filters by category and shows an empty state", async ({ page }) => {
   await page.goto("/explore");
-  await expect(page.getByText(/^8 designs/)).toBeVisible();
+  await expect(page.getByText(/^14 designs/)).toBeVisible();
 
   await page.getByRole("group", { name: "Style" }).getByRole("link", { name: "Royal Wedding" }).click();
   await expect(page).toHaveURL(/category=royal/);
-  await expect(page.getByText(/^1 design/)).toBeVisible();
+  await expect(page.getByText(/^2 designs/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Jharokha Sunset" })).toBeVisible();
+
+  await page.getByRole("group", { name: "Tradition" }).getByRole("link", { name: "Muslim" }).click();
+  await expect(page).toHaveURL(/tradition=muslim/);
+  await expect(page.getByText(/^1 design/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Noor Nikah" })).toBeVisible();
 
   await page.goto("/explore?q=no-such-design-xyz");
   await expect(page.getByRole("heading", { name: /no designs match/i })).toBeVisible();

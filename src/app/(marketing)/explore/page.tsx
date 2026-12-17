@@ -11,7 +11,7 @@ import {
   hasActiveFilters,
   parseExploreFilters,
 } from "@/lib/catalog";
-import { CATEGORIES } from "@/lib/templates";
+import { CATEGORIES, TRADITIONS } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -46,6 +46,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/explore">["
       <div className="mt-10 space-y-5 border-y border-line py-6">
         <form action="/explore" method="get" role="search" className="relative max-w-md">
           {filters.category && <input type="hidden" name="category" value={filters.category} />}
+          {filters.tradition && <input type="hidden" name="tradition" value={filters.tradition} />}
           {filters.tier && <input type="hidden" name="tier" value={filters.tier} />}
           {filters.price && <input type="hidden" name="price" value={filters.price} />}
           <label htmlFor="explore-q" className="sr-only">
@@ -68,6 +69,17 @@ async function Results({ searchParams }: { searchParams: PageProps<"/explore">["
             Search
           </button>
         </form>
+
+        <FilterRow label="Tradition">
+          <Chip href={exploreHref(filters, { tradition: undefined })} active={!filters.tradition}>
+            All traditions
+          </Chip>
+          {TRADITIONS.map((t) => (
+            <Chip key={t.id} href={exploreHref(filters, { tradition: t.id })} active={filters.tradition === t.id}>
+              {t.label}
+            </Chip>
+          ))}
+        </FilterRow>
 
         <FilterRow label="Style">
           <Chip href={exploreHref(filters, { category: undefined })} active={!filters.category}>
@@ -161,7 +173,7 @@ function EmptyState() {
       <SearchX className="size-8 text-rose-dark" aria-hidden />
       <h2 className="mt-4 font-display text-2xl font-semibold">No designs match those filters</h2>
       <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-        Try a different style or price, or clear the filters to see every design.
+        Try a different tradition, style or price, or clear the filters to see every design.
       </p>
       <Link href="/explore" className={buttonVariants({ className: "mt-6" })}>
         Show all designs
